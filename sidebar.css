@@ -1,0 +1,671 @@
+/* CookBook Extension Sidebar Styles */
+
+#cookbook-sidebar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: auto;
+  max-height: calc(100vh - 40px);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  transition: width 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Light theme (default) */
+#cookbook-sidebar.cookbook-theme-light,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) {
+  background: #ffffff;
+  color: #333;
+}
+
+/* Dark theme */
+#cookbook-sidebar.cookbook-theme-dark {
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+#cookbook-sidebar.cookbook-expanded {
+  width: 380px;
+  min-height: 400px;
+  max-height: calc(100vh - 40px);
+}
+
+.cookbook-sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  min-height: 60px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-sidebar-header,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-sidebar-header {
+  background: #2c3e50;
+  color: white;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-sidebar-header {
+  background: #2c3e50;
+  color: white;
+}
+
+.cookbook-toggle-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cookbook-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cookbook-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+.cookbook-title {
+  margin: 0;
+  margin-left: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#cookbook-sidebar.cookbook-expanded .cookbook-title {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cookbook-settings-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 18px;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.2s ease;
+  pointer-events: none;
+}
+
+#cookbook-sidebar.cookbook-expanded .cookbook-settings-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cookbook-settings-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cookbook-sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  max-height: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#cookbook-sidebar.cookbook-expanded .cookbook-sidebar-content {
+  max-height: calc(100vh - 100px);
+  opacity: 1;
+  pointer-events: auto;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Loading state */
+.cookbook-loading {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-loading,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-loading {
+  color: #666;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-loading {
+  color: #b0b0b0;
+}
+
+/* Error state */
+.cookbook-error {
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-error,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-error {
+  background: #fee;
+  color: #c33;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-error {
+  background: #4a2a2a;
+  color: #ff6b6b;
+}
+
+/* Recipe Preview */
+.cookbook-recipe-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cookbook-image-carousel {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.cookbook-images {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.cookbook-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cookbook-image.active {
+  opacity: 1;
+}
+
+.cookbook-carousel-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.cookbook-carousel-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  color: #333;
+  transition: background 0.2s ease;
+}
+
+.cookbook-carousel-btn:hover {
+  background: white;
+}
+
+.cookbook-carousel-indicators {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cookbook-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.cookbook-indicator.active {
+  background: white;
+  width: 20px;
+  border-radius: 3px;
+}
+
+.cookbook-recipe-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cookbook-recipe-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-recipe-title,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-recipe-title {
+  color: #333;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-recipe-title {
+  color: #e0e0e0;
+}
+
+.cookbook-recipe-subtitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-recipe-subtitle,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-recipe-subtitle {
+  color: #666;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-recipe-subtitle {
+  color: #b0b0b0;
+}
+
+.cookbook-recipe-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-recipe-description,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-recipe-description {
+  color: #555;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-recipe-description {
+  color: #b0b0b0;
+}
+
+.cookbook-open-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 8px;
+}
+
+.cookbook-open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+/* Import Preview */
+.cookbook-import-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cookbook-import-info {
+  padding: 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-import-info,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-import-info {
+  background: #f8f9fa;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-import-info {
+  background: #2a2a2a;
+}
+
+.cookbook-import-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-import-info h3,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-import-info h3 {
+  color: #333;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-import-info h3 {
+  color: #e0e0e0;
+}
+
+.cookbook-import-info p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-import-info p,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-import-info p {
+  color: #555;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-import-info p {
+  color: #b0b0b0;
+}
+
+.cookbook-capabilities {
+  margin-top: 12px;
+}
+
+.cookbook-capabilities ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.cookbook-capabilities li {
+  margin: 4px 0;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-capabilities li,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-capabilities li {
+  color: #666;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-capabilities li {
+  color: #b0b0b0;
+}
+
+.cookbook-import-btn {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cookbook-import-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+.cookbook-import-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cookbook-import-status {
+  min-height: 40px;
+}
+
+.cookbook-success {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-success,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-success {
+  background: #2a4a2a;
+  color: #81c784;
+}
+
+.cookbook-success p {
+  margin: 4px 0;
+}
+
+.cookbook-warnings {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #c8e6c9;
+}
+
+.cookbook-warnings p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #558b2f;
+}
+
+/* Settings UI */
+.cookbook-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cookbook-settings h3 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-settings h3,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-settings h3 {
+  color: #333;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-settings h3 {
+  color: #e0e0e0;
+}
+
+.cookbook-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cookbook-settings-form label {
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-settings-form label,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-settings-form label {
+  color: #333;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-settings-form label {
+  color: #e0e0e0;
+}
+
+.cookbook-url-input,
+.cookbook-theme-select {
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-url-input,
+#cookbook-sidebar.cookbook-theme-light .cookbook-theme-select,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-url-input,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-theme-select {
+  background: #ffffff;
+  color: #333;
+  border-color: #ddd;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-url-input,
+#cookbook-sidebar.cookbook-theme-dark .cookbook-theme-select {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+.cookbook-url-input:focus,
+.cookbook-theme-select:focus {
+  outline: none;
+  border-color: #ff8c42;
+}
+
+.cookbook-settings-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-settings-hint,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-settings-hint {
+  color: #666;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-settings-hint {
+  color: #b0b0b0;
+}
+
+.cookbook-settings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cookbook-save-btn {
+  flex: 1;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cookbook-save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+.cookbook-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cookbook-cancel-btn {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.3s ease;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-cancel-btn,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-cancel-btn {
+  background: #f0f0f0;
+  color: #333;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-cancel-btn {
+  background: #3a3a3a;
+  color: #e0e0e0;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-cancel-btn:hover,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-cancel-btn:hover {
+  background: #4a4a4a;
+}
+
+.cookbook-settings-status {
+  min-height: 40px;
+}
+
+/* Scrollbar styling */
+.cookbook-sidebar-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cookbook-sidebar-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.cookbook-sidebar-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.cookbook-sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  #cookbook-sidebar.cookbook-expanded {
+    width: calc(100vw - 40px);
+    right: 20px;
+    left: 20px;
+  }
+}
+
