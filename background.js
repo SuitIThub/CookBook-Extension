@@ -88,6 +88,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
   
+  if (request.action === 'importRecipeJsonLd') {
+    importRecipeJsonLd(request.jsonLd, request.sourceUrl)
+      .then(result => sendResponse({ success: true, data: result }))
+      .catch(error => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+  
   return false;
 });
 
@@ -174,6 +181,33 @@ async function importRecipe(url) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ url }),
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    throw new Error(`Failed to import recipe: ${error.message}`);
+  }
+}
+
+// Import recipe from JSON-LD (direct mode)
+async function importRecipeJsonLd(jsonLd, sourceUrl) {
+  const apiBaseUrl = await getApiBaseUrl();
+  if (!apiBaseUrl) {
+    throw new Error('API base URL not configured');
+  }
+  
+  try {
+    const body = sourceUrl != null ? { jsonLd, sourceUrl } : { jsonLd };
+    const response = await fetch(`${apiBaseUrl}/api/recipes/import/json-ld`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
     });
     
     if (!response.ok) {

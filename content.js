@@ -52,6 +52,27 @@ function detectRecipeJSON() {
   return null;
 }
 
+// Extract all JSON-LD from the page (for direct import)
+function extractAllJsonLd() {
+  const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+  const items = [];
+  for (const script of scripts) {
+    try {
+      const data = JSON.parse(script.textContent);
+      if (Array.isArray(data)) {
+        items.push(...data);
+      } else if (data['@graph'] && Array.isArray(data['@graph'])) {
+        items.push(...data['@graph']);
+      } else {
+        items.push(data);
+      }
+    } catch (e) {
+      continue;
+    }
+  }
+  return items.length === 1 ? items[0] : items;
+}
+
 // Function to inject sidebar into the page
 function injectSidebar() {
   // Check if sidebar already exists
@@ -273,6 +294,10 @@ async function showImportPreview(url, contentElement) {
         <button class="cookbook-import-btn" id="cookbook-import-btn">
           Import Recipe
         </button>
+        <label class="cookbook-direct-import-label">
+          <input type="checkbox" id="cookbook-direct-import" class="cookbook-direct-import-checkbox" />
+          Direct import (extract JSON-LD from page)
+        </label>
         <div class="cookbook-import-status" id="cookbook-import-status"></div>
       </div>
     `;
@@ -280,6 +305,7 @@ async function showImportPreview(url, contentElement) {
     // Add import button handler
     const importBtn = document.getElementById('cookbook-import-btn');
     const statusDiv = document.getElementById('cookbook-import-status');
+    const directImportCheckbox = document.getElementById('cookbook-direct-import');
     
     importBtn.addEventListener('click', async () => {
       importBtn.disabled = true;
@@ -287,7 +313,16 @@ async function showImportPreview(url, contentElement) {
       statusDiv.innerHTML = '';
       
       try {
-        const importData = await sendMessage('importRecipe', { url });
+        const directMode = directImportCheckbox.checked;
+        const importData = directMode
+          ? await (async () => {
+              const jsonLd = extractAllJsonLd();
+              if (jsonLd === undefined || (Array.isArray(jsonLd) && jsonLd.length === 0)) {
+                throw new Error('No JSON-LD found on this page.');
+              }
+              return sendMessage('importRecipeJsonLd', { jsonLd, sourceUrl: url });
+            })()
+          : await sendMessage('importRecipe', { url });
         
         // Show success message
         statusDiv.innerHTML = `

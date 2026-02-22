@@ -446,6 +446,31 @@
   cursor: not-allowed;
 }
 
+.cookbook-direct-import-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#cookbook-sidebar.cookbook-theme-light .cookbook-direct-import-label,
+#cookbook-sidebar:not(.cookbook-theme-dark):not(.cookbook-theme-light) .cookbook-direct-import-label {
+  color: #555;
+}
+
+#cookbook-sidebar.cookbook-theme-dark .cookbook-direct-import-label {
+  color: #b0b0b0;
+}
+
+.cookbook-direct-import-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
 .cookbook-import-status {
   min-height: 40px;
 }
